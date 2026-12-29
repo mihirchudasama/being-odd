@@ -66,12 +66,12 @@ a:focus-visible,button:focus-visible{outline:4px solid #17161C;outline-offset:4p
 <section style="background: #FF5A36; color: #17161C"><div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
   <h2 class="big" style="font-size: clamp(44px, 7.5vw, 116px); line-height: 0.92; text-wrap: balance">What’s the problem<br>you’re solving first?</h2>
   <div role="group" aria-label="What’s the problem you’re solving first?" style="display: flex; flex-wrap: wrap; gap: 14px">
-    <button class="pick" type="button" onClick="{{pick0}}" aria-pressed="{{on0}}" style="min-height: 64px; padding: 0 26px; border: 3px solid #17161C; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">Our posts get no response</button>
-    <button class="pick" type="button" onClick="{{pick1}}" aria-pressed="{{on1}}" style="min-height: 64px; padding: 0 26px; border: 3px solid #17161C; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">We’re launching something</button>
-    <button class="pick" type="button" onClick="{{pick2}}" aria-pressed="{{on2}}" style="min-height: 64px; padding: 0 26px; border: 3px solid #17161C; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">We don’t know if marketing pays</button>
+    <a class="pick" href="#dhvani" style="min-height: 64px; padding: 0 26px; border: 3px solid #17161C; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">Our posts get no response</a>
+    <a class="pick" href="#yashwardhan" style="min-height: 64px; padding: 0 26px; border: 3px solid #17161C; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">We’re launching something</a>
+    <a class="pick" href="#mihir" style="min-height: 64px; padding: 0 26px; border: 3px solid #17161C; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">We don’t know if marketing pays</a>
   </div>
 
-  <sc-if value="{{is0}}" hint-placeholder-val="{{ true }}">
+  <div id="dhvani">
   <div class="stage row" style="background: #FFFFFF; color: #17161C; border: 3px solid #17161C; border-radius: 24px; padding: 48px; box-sizing: border-box">
     <div style="flex: 1 1 260px; max-width: 360px; margin: 0 auto"><img src="assets/dhvani.jpg" alt="Dhvani Patel" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; display: block"></div>
     <div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 22px">
@@ -83,9 +83,9 @@ a:focus-visible,button:focus-visible{outline:4px solid #17161C;outline-offset:4p
       <a href="https://www.linkedin.com/in/dhvanipatel901/" target="_blank" rel="noopener" style="align-self: flex-start; min-height: 52px; box-sizing: border-box; padding: 0 22px; display: flex; align-items: center; border: 3px solid #17161C; border-radius: 10px; color: #17161C; font-weight: 700; text-decoration: none">Dhvani on LinkedIn</a>
     </div>
   </div>
-  </sc-if>
+  </div>
 
-  <sc-if value="{{is1}}" hint-placeholder-val="{{ false }}">
+  <div id="yashwardhan">
   <div class="stage row" style="background: #CDB9FF; color: #17161C; border: 3px solid #17161C; border-radius: 24px; padding: 48px; box-sizing: border-box">
     <div style="flex: 1 1 260px; max-width: 360px; margin: 0 auto"><img src="assets/yashwardhan.jpg" alt="Yashwardhan Sharma" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; display: block"></div>
     <div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 22px">
@@ -97,9 +97,9 @@ a:focus-visible,button:focus-visible{outline:4px solid #17161C;outline-offset:4p
       <a href="https://www.linkedin.com/in/yashwardhan45/" target="_blank" rel="noopener" style="align-self: flex-start; min-height: 52px; box-sizing: border-box; padding: 0 22px; display: flex; align-items: center; border: 3px solid #17161C; border-radius: 10px; color: #17161C; font-weight: 700; text-decoration: none">Yashwardhan on LinkedIn</a>
     </div>
   </div>
-  </sc-if>
+  </div>
 
-  <sc-if value="{{is2}}" hint-placeholder-val="{{ false }}">
+  <div id="mihir">
   <div class="stage row" style="background: #17161C; color: #FFFFFF; border: 3px solid #17161C; border-radius: 24px; padding: 48px; box-sizing: border-box">
     <div style="flex: 1 1 260px; max-width: 360px; margin: 0 auto"><img src="assets/mihir.jpg" alt="Mihir Chudasama" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; display: block"></div>
     <div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 22px">
@@ -111,7 +111,7 @@ a:focus-visible,button:focus-visible{outline:4px solid #17161C;outline-offset:4p
       <a href="https://www.linkedin.com/in/chudasama-mihir" target="_blank" rel="noopener" style="align-self: flex-start; min-height: 52px; box-sizing: border-box; padding: 0 22px; display: flex; align-items: center; border: 3px solid #FFFFFF; border-radius: 10px; color: #FFFFFF; font-weight: 700; text-decoration: none">Mihir on LinkedIn</a>
     </div>
   </div>
-  </sc-if>
+  </div>
 </div></section>
 
 <section style="background: #17161C; color: #FFFFFF"><div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 96px 24px; display: flex; flex-direction: column; gap: 0">
