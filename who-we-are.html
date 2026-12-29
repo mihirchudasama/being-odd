@@ -33,6 +33,41 @@
  .chapter.yash .character-bio{max-width:94%}
 }.chapter.mihir{--panel:#24222B;--ink:#fff}.chapter.mihir:before{background:linear-gradient(90deg,#24222B 0%,#24222B 40%,transparent 100%)}.chapter.mihir .character-bio{color:#dedbe4}.chapter.mihir .chapter-art img{filter:grayscale(100%) contrast(1.2)}.chapter.mihir.visible .chapter-art img{filter:grayscale(25%) contrast(1.08)}.chapter.mihir .character-skills span{border-color:#CDB9FF;color:#CDB9FF}.chapter.mihir .chapter-no{color:#CDB9FF}.chapter-index{position:absolute;right:clamp(20px,5vw,70px);bottom:34px;font-size:12px;letter-spacing:.2em;font-weight:900;opacity:.75}.end-card{min-height:78svh;background:#CDB9FF;color:#17161C;padding:100px clamp(24px,8vw,120px);display:flex;flex-direction:column;justify-content:center}.end-card .kicker{color:#5C438F}.end-card h2{font-size:clamp(58px,11vw,150px);line-height:.8;letter-spacing:-.09em;margin:28px 0 35px;max-width:1050px}.end-card h2 span{color:#FF5A36}.end-card a{display:inline-flex;align-items:center;align-self:flex-start;background:#17161C;color:#fff;padding:17px 24px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;transition:transform .25s}.end-card a:hover{transform:rotate(-3deg) scale(1.04)}.credits{background:#17161C;color:#fff;padding:28px clamp(24px,6vw,80px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;font-size:12px}.credits a{color:#fff;text-decoration:none}.credits strong{font-size:22px;letter-spacing:-.05em}.progress{position:fixed;z-index:15;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}.progress a{width:8px;height:8px;border:1px solid #fff;border-radius:50%;background:transparent;display:block;transition:transform .2s,background .2s}.progress a.active{background:#FF5A36;transform:scale(1.5);border-color:#FF5A36}
 @media(max-width:700px){.topbar{align-items:flex-start}.topnav{max-width:230px;justify-content:flex-end;font-size:11px;gap:8px 13px}.brand{font-size:22px}.opening{min-height:88svh;padding:150px 22px 55px}.opening:before{width:90vw;height:90vw;right:-40vw;top:22%}.opening h1{font-size:clamp(70px,19vw,130px)}.opening-bottom{align-items:flex-start;flex-direction:column}.scroll-cue{margin-top:18px}.cast-intro{padding:65px 24px 30px}.chapter{min-height:95svh;padding:100px 25px 65px;align-items:flex-end}.chapter-art{width:100%;height:66%;top:0;opacity:.62}.chapter:before,.chapter.mihir:before{background:linear-gradient(0deg,var(--panel) 0%,rgba(0,0,0,.05) 78%)}.chapter-copy{width:100%;transform:translateY(25px)}.character-title{font-size:clamp(65px,16vw,110px)}.character-bio{max-width:95%;font-size:14px}.chapter-index{right:22px;bottom:22px}.progress{right:9px;gap:10px}.progress a{width:7px;height:7px}.end-card{min-height:70svh;padding:75px 24px}.end-card h2{font-size:clamp(58px,15vw,100px)}.credits{padding:25px 24px}.credits nav{display:flex;flex-wrap:wrap;gap:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chapter-copy,.chapter-art img,.end-card a,.progress a{transition:none}.chapter-copy{transform:none;opacity:1}.chapter-art img{transform:none}}
+
+/* One continuous cast sequence: tighter hand-off between the intro and chapters */
+.cast-intro{padding:58px 7vw 28px;background:#17161C}
+.cast-intro h2{font-size:clamp(38px,6.2vw,82px);line-height:.9;max-width:900px;margin:16px 0 0}
+.chapter{border-top:0;min-height:94svh}
+.chapter + .chapter{margin-top:0}
+.chapter .chapter-no{margin-bottom:4px}
+.chapter-index{opacity:.58}
+.chapter.dhvani:after{background:linear-gradient(0deg,rgba(255,90,54,.22),transparent 24%)}
+.chapter.yash:after{background:linear-gradient(0deg,rgba(36,34,43,.34),transparent 25%)}
+.chapter.mihir:after{background:linear-gradient(0deg,rgba(205,185,255,.12),transparent 24%)}
+/* Keep Yashwardhan's name deliberate, balanced and inside the text column */
+.chapter.yash .chapter-copy{width:min(650px,66%)}
+.chapter.yash .character-title{
+  font-size:clamp(48px,6.15vw,88px);
+  line-height:.86;
+  letter-spacing:-.078em;
+  max-width:100%;
+  overflow-wrap:normal;
+  word-break:normal;
+  margin:24px 0 22px;
+}
+.chapter.yash .character-title span:first-child{white-space:nowrap}
+.chapter.yash .character-title span:last-child{font-size:.9em;letter-spacing:-.07em}
+.chapter.yash .character-tagline{max-width:430px}
+@media(max-width:700px){
+  .cast-intro{padding:48px 24px 24px}
+  .cast-intro h2{font-size:clamp(38px,10vw,62px)}
+  .chapter{min-height:92svh}
+  .chapter.yash .chapter-copy{width:100%}
+  .chapter.yash .character-title{font-size:clamp(42px,11.8vw,70px);line-height:.88;letter-spacing:-.075em}
+  .chapter.yash .character-title span:first-child{white-space:normal}
+  .chapter.yash .character-title span:last-child{font-size:.9em}
+}
+
 </style>
 </head>
 <body>
