@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <title>Being Odd client dashboard</title>
 <script src="assets/react.js"></script><script src="assets/react-dom.js"></script><script src="assets/dc-runtime.js"></script>
+<link rel="stylesheet" href="assets/being-odd-redesign.css">
 </head>
 <body>
 <x-dc>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 a{color:#17161C}a:hover{color:#8F2208}
@@ -25,7 +25,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:4px solid #F
 @media (prefers-reduced-motion:reduce){.eye{animation:none}a.cta,.face,.bar{transition:none}}
 </style>
 </helmet>
-<div ref="{{rootRef}}" style="background: #FFFFFF; color: #17161C; font-family: 'Space Grotesk', 'Noto Sans', sans-serif; font-weight: 500; font-size: 18px; line-height: 1.45; overflow: hidden">
+<div ref="{{rootRef}}" style="background: #FFFFFF; color: #17161C; font-family: Arial, Helvetica, sans-serif; font-weight: 500; font-size: 18px; line-height: 1.45; overflow: hidden">
 
   <div style="background: #CDB9FF">
     <header style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
@@ -35,7 +35,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:4px solid #F
       </a>
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 17px"><span style="font-weight: 700">Namuna Sweets</span><span style="padding: 4px 12px; border: 2px solid #17161C; border-radius: 6px; font-size: 15px">Sample data</span></div>
     </header>
-    <main style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 0; display: flex; flex-direction: column; gap: 32px">
+    <main id="main-content" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 0; display: flex; flex-direction: column; gap: 32px">
       <h1 style="margin: 0; font-size: clamp(44px, 7.6vw, 108px); font-weight: 700; line-height: 0.95; letter-spacing: -0.055em; text-wrap: balance">Three pages are doing well. One needs attention.</h1>
       <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px">
         <p style="margin: 0; max-width: 560px; font-size: 21px; line-height: 1.35; text-wrap: pretty">Your Google listing got 25% fewer views in the last four weeks. We know why, and we’re fixing it.</p>

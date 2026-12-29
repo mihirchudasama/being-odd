@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /sample-dashboard.html
+Sitemap: https://mihirchudasama.github.io/being-odd/sitemap.xml
