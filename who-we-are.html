@@ -22,7 +22,7 @@ a:focus-visible,button:focus-visible{outline:4px solid #17161C;outline-offset:4p
 @keyframes wiggle{0%,86%,100%{rotate:0deg}90%{rotate:-18deg}95%{rotate:12deg}}
 @keyframes drift{0%,100%{translate:0 0}50%{translate:0 -10px}}
 .eye{animation:blink 5.5s infinite}.peek{animation:peek 3.6s ease-in-out infinite}
-.stage{animation:rise .7s cubic-bezier(.3,1.4,.5,1) both}
+.stage{opacity:.25;translate:0 60px;transition:opacity .7s,translate .8s cubic-bezier(.3,1.4,.5,1)}.stage.in{opacity:1;translate:0 0}.face-s{will-change:transform}
 .odd{animation:wiggle 5s infinite}
 .drift{animation:drift 4s ease-in-out infinite}
 .pick[aria-pressed="true"]{background:#17161C;color:#FFFFFF;transform:rotate(-2deg)}
@@ -42,6 +42,7 @@ a:focus-visible,button:focus-visible{outline:4px solid #17161C;outline-offset:4p
 .meet:hover p{color:#17161C !important}
 .slot{display:flex;align-items:flex-end;justify-content:flex-start;box-sizing:border-box;padding:18px;border:3px dashed currentColor;border-radius:20px;font-size:16px;font-weight:700;opacity:.9}
 @media (prefers-reduced-motion:reduce){.eye,.peek,.odd,.stage,.drift{animation:none}a.cta,button.pick,.chip,.bubble,.meet h2{transition:none}}
+@media (prefers-reduced-motion:reduce){.stage{opacity:1!important;translate:none!important;transition:none!important}.face-s{transform:none!important}}
 </style>
 </helmet>
 <div ref="{{rootRef}}" style="background: #FFFFFF; color: #17161C; font-family: 'Space Grotesk', 'Noto Sans', sans-serif; font-weight: 500; font-size: 19px; line-height: 1.45; overflow: hidden">
@@ -73,7 +74,7 @@ a:focus-visible,button:focus-visible{outline:4px solid #17161C;outline-offset:4p
 
   <div id="dhvani">
   <div class="stage row" style="background: #FFFFFF; color: #17161C; border: 3px solid #17161C; border-radius: 24px; padding: 48px; box-sizing: border-box">
-    <div style="flex: 1 1 260px; max-width: 360px; margin: 0 auto"><img src="assets/dhvani.jpg" alt="Dhvani Patel" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; display: block"></div>
+    <div style="flex: 1 1 260px; max-width: 360px; margin: 0 auto"><img class="face-s" src="assets/dhvani.jpg" alt="Dhvani Patel" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; display: block"></div>
     <div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 22px">
       <p style="margin: 0; font-size: 18px; font-weight: 700">01 · The one who keeps you posting</p>
       <h3 class="big" style="font-size: clamp(44px, 7vw, 110px)">Dhv<span class="knock">a</span>ni Patel</h3>
@@ -87,7 +88,7 @@ a:focus-visible,button:focus-visible{outline:4px solid #17161C;outline-offset:4p
 
   <div id="yashwardhan">
   <div class="stage row" style="background: #CDB9FF; color: #17161C; border: 3px solid #17161C; border-radius: 24px; padding: 48px; box-sizing: border-box">
-    <div style="flex: 1 1 260px; max-width: 360px; margin: 0 auto"><img src="assets/yashwardhan.jpg" alt="Yashwardhan Sharma" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; display: block"></div>
+    <div style="flex: 1 1 260px; max-width: 360px; margin: 0 auto"><img class="face-s" src="assets/yashwardhan.jpg" alt="Yashwardhan Sharma" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; display: block"></div>
     <div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 22px">
       <p style="margin: 0; font-size: 18px; font-weight: 700">02 · The one who gets you launched</p>
       <h3 class="big" style="font-size: clamp(44px, 7vw, 110px)">Yashwardhan Sharma</h3>
@@ -101,7 +102,7 @@ a:focus-visible,button:focus-visible{outline:4px solid #17161C;outline-offset:4p
 
   <div id="mihir">
   <div class="stage row" style="background: #17161C; color: #FFFFFF; border: 3px solid #17161C; border-radius: 24px; padding: 48px; box-sizing: border-box">
-    <div style="flex: 1 1 260px; max-width: 360px; margin: 0 auto"><img src="assets/mihir.jpg" alt="Mihir Chudasama" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; display: block"></div>
+    <div style="flex: 1 1 260px; max-width: 360px; margin: 0 auto"><img class="face-s" src="assets/mihir.jpg" alt="Mihir Chudasama" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; display: block"></div>
     <div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 22px">
       <p style="margin: 0; font-size: 18px; font-weight: 700; color: #CDB9FF">03 · The one who asks what it cost</p>
       <h3 class="big" style="font-size: clamp(44px, 7vw, 110px)">Mih<span class="knock" style="color: #FF5A36">i</span>r Chudasama</h3>
@@ -145,6 +146,18 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const story = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle('in', e.isIntersecting)), { threshold: 0.2 });
+    if (this.root) this.root.querySelectorAll('.stage').forEach((el) => story.observe(el));
+    const onScroll = () => {
+      if (still.matches || !this.root) return;
+      const h = window.innerHeight;
+      this.root.querySelectorAll('.face-s').forEach((f) => {
+        const r = f.getBoundingClientRect();
+        const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / h));
+        f.style.transform = 'translateY(' + (p * -70).toFixed(0) + 'px) rotate(' + (p * 10).toFixed(1) + 'deg)';
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
     let last = null, raf = 0;
     const put = (p, a, far) => {
       const x = Math.cos(a) * far, y = Math.sin(a) * far;
@@ -169,7 +182,7 @@ class Component extends DCLogic {
       faces.forEach((list) => { if (Math.random() < 0.45) return; const a = Math.random() * 6.28, far = Math.random() < 0.2 ? 0 : 1; list.forEach((p) => put(p, a, far)); });
     }, 1100);
     window.addEventListener('pointermove', move); window.addEventListener('pointerdown', move); window.addEventListener('scroll', scroll, { passive: true });
-    this.off = [() => clearInterval(wander), () => cancelAnimationFrame(raf), () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerdown', move); window.removeEventListener('scroll', scroll); }];
+    this.off = [() => story.disconnect(), () => window.removeEventListener('scroll', onScroll), () => clearInterval(wander), () => cancelAnimationFrame(raf), () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerdown', move); window.removeEventListener('scroll', scroll); }];
   }
   componentWillUnmount() { this.off.forEach((f) => f()); }
   renderVals() {
