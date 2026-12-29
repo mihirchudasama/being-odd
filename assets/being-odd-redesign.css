@@ -16,7 +16,7 @@ x-dc header{background:var(--paper)!important;color:var(--ink)!important;border-
 x-dc header>div{max-width:1440px!important;padding:18px clamp(20px,4vw,64px)!important}
 x-dc header a[aria-label*="home"]{font-size:25px!important;letter-spacing:-.07em!important}
 x-dc header nav{gap:4px clamp(12px,1.8vw,26px)!important;font-size:14px!important;font-weight:700!important}
-x-dc header nav a{position:relative;text-decoration:none!important}
+x-dc header nav a{position:relative;text-decoration:none!important}\nx-dc header nav a[aria-current="page"]{color:var(--orange)!important}\nx-dc header nav a[aria-current="page"]:after{right:0!important}
 x-dc header nav a:after{content:"";position:absolute;left:0;right:100%;bottom:7px;height:2px;background:var(--orange);transition:right .2s}
 x-dc header nav a:hover:after{right:0}
 x-dc main>div:first-child{background:var(--lavender)!important}
