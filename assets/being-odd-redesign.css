@@ -1,9 +1,12 @@
-/* Being Odd — responsive editorial design system */
-:root{--ink:#17161c;--paper:#fffdf9;--lavender:#cdb9ff;--orange:#ff5a36;--muted:#686570;--line:rgba(23,22,28,.16);--serif:Georgia,"Times New Roman",serif}
+/* Being Odd — shared visual system */
+:root{--ink:#17161c;--paper:#fffdf9;--white:#fff;--lavender:#cdb9ff;--orange:#ff5a36;--muted:#686570;--line:rgba(23,22,28,.16);--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--paper)!important;color:var(--ink)!important;font-family:Arial,Helvetica,sans-serif!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit}
+img{max-width:100%}
 x-dc>div{background:var(--paper)!important;color:var(--ink)!important;font-family:Arial,Helvetica,sans-serif!important;font-size:17px!important;line-height:1.55!important}
-x-dc h1,x-dc h2,x-dc h3{font-family:Arial,Helvetica,sans-serif!important;font-weight:800!important;letter-spacing:-.065em!important;line-height:.96!important}
+x-dc h1,x-dc h2,x-dc h3{font-family:Arial,Helvetica,sans-serif!important;font-weight:800!important;letter-spacing:-.065em!important;line-height:.96!important;text-wrap:balance}
 x-dc h1{font-size:clamp(3.5rem,10vw,9.5rem)!important;max-width:1180px}
 x-dc h2{font-size:clamp(2.65rem,6vw,6.2rem)!important}
 x-dc h3{font-size:clamp(1.45rem,2.5vw,2.2rem)!important}
@@ -16,21 +19,25 @@ x-dc header{background:var(--paper)!important;color:var(--ink)!important;border-
 x-dc header>div{max-width:1440px!important;padding:18px clamp(20px,4vw,64px)!important}
 x-dc header a[aria-label*="home"]{font-size:25px!important;letter-spacing:-.07em!important}
 x-dc header nav{gap:4px clamp(12px,1.8vw,26px)!important;font-size:14px!important;font-weight:700!important}
-x-dc header nav a{position:relative;text-decoration:none!important}\nx-dc header nav a[aria-current="page"]{color:var(--orange)!important}\nx-dc header nav a[aria-current="page"]:after{right:0!important}
+x-dc header nav a{position:relative;text-decoration:none!important}
+x-dc header nav a[aria-current="page"]{color:var(--orange)!important}
+x-dc header nav a[aria-current="page"]:after{right:0!important}
 x-dc header nav a:after{content:"";position:absolute;left:0;right:100%;bottom:7px;height:2px;background:var(--orange);transition:right .2s}
 x-dc header nav a:hover:after{right:0}
 x-dc main>div:first-child{background:var(--lavender)!important}
 x-dc main>div:first-child section{padding:clamp(54px,8vw,112px) clamp(20px,4vw,64px) 76px!important;gap:44px!important}
 x-dc main>section{padding:clamp(72px,9vw,132px) clamp(20px,4vw,64px)!important}
 x-dc main section[style*="background: #17161C"],x-dc main section[style*="background:#17161C"]{background:var(--ink)!important}
+x-dc main section[style*="background: #FF5A36"],x-dc main section[style*="background:#FF5A36"]{background:var(--orange)!important}
+x-dc main section[style*="background: #CDB9FF"],x-dc main section[style*="background:#CDB9FF"]{background:var(--lavender)!important}
 x-dc a.cta{border-radius:999px!important;padding:0 34px!important;min-height:58px!important;font-size:16px!important;letter-spacing:-.01em!important}
 x-dc a.cta:hover{background:var(--orange)!important;color:var(--ink)!important;transform:translateY(-3px)!important}
-x-dc .panel{border-radius:4px!important;min-height:390px!important;padding:clamp(24px,3vw,40px)!important}
+x-dc .panel{border-radius:5px!important;min-height:390px!important;padding:clamp(24px,3vw,40px)!important;overflow:hidden}
 x-dc .panel span[style*="font-size: 38px"]{font-size:clamp(27px,3vw,40px)!important;letter-spacing:-.06em!important}
 x-dc .panel:hover{transform:translateY(-7px)!important}
+x-dc .face{transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+x-dc .panel:hover .face{transform:translateY(-8px) rotate(5deg)}
 x-dc img{max-width:100%;height:auto}
-x-dc .face-s{border-radius:4px!important;filter:saturate(.92);transition:filter .25s ease,transform .25s ease}
-x-dc .face-s:hover{filter:saturate(1.08);transform:translateY(-4px)}
 x-dc input,x-dc textarea,x-dc select{font:inherit!important;border:1px solid var(--line)!important;border-radius:3px!important;padding:14px!important;background:#fff!important;max-width:100%}
 x-dc button[type=submit],x-dc form button{background:var(--ink)!important;color:white!important;border:0!important;border-radius:999px!important;padding:16px 28px!important;font-weight:700!important;cursor:pointer}
 x-dc button[type=submit]:hover,x-dc form button:hover{background:var(--orange)!important;color:var(--ink)!important}
